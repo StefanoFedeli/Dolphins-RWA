@@ -6,6 +6,9 @@ const LoanFactoryModule = require("../ignition/modules/LoanFactory")
 async function main() {
     const signers = new ethers.Wallet(vars.get("PLATFORM_PRIVATE_KEY"));
 
+    console.log(`Deploying contracts with the account: ${signers.address}`);
+    exit()
+
     const { oracle } = await hre.ignition.deploy(OracleModule, {
       parameters: { OracleModule: { platformAddress: signers.address }},
     });
